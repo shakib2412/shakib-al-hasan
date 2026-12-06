@@ -25,10 +25,10 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://shakibulhasan.vercel.app"),
-  title: "SHAKIB AL HASAN | AI & Data Science",
+  metadataBase: new URL("https://shakibalhasan.vercel.app"),
+  title: "Shakib Al Hasan | Data Science & AI, Universität Hamburg",
   description:
-    "Portfolio of SHAKIB AL HASAN. Explore my projects, research, and experience in AI and data science.",
+    "M.Sc. Data Science & AI student at Universität Hamburg. Looking for working student roles in data and machine learning, up to 20 h/week from January 2027. Projects, IEEE ICKG 2025 paper and CV.",
   keywords: [
     "SHAKIB AL HASAN",
     "Data Scientist",
@@ -46,29 +46,22 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "SHAKIB AL HASAN" }],
   creator: "SHAKIB AL HASAN",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://shakibulhasan.vercel.app",
-    siteName: "SHAKIB AL HASAN Portfolio",
-    title: "SHAKIB AL HASAN | AI & Data Science",
+    url: "https://shakibalhasan.vercel.app",
+    siteName: "Shakib Al Hasan",
+    title: "Shakib Al Hasan | Data Science & AI, Universität Hamburg",
     description:
-      "Explore the portfolio of SHAKIB AL HASAN, featuring projects and research in AI and data science.",
-    images: [
-      {
-        url: "/images/profile_picture.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "SHAKIB AL HASAN - AI & Data Science",
-      },
-    ],
+      "M.Sc. Data Science & AI student in Hamburg. Working student roles in data and ML, up to 20 h/week from January 2027.",
+    // image comes from src/app/opengraph-image.tsx (1200x630)
   },
   twitter: {
     card: "summary_large_image",
-    title: "SHAKIB AL HASAN | AI & Data Science",
+    title: "Shakib Al Hasan | Data Science & AI, Universität Hamburg",
     description:
-      "Explore the portfolio of SHAKIB AL HASAN, featuring projects and research in AI and data science.",
-    images: ["/images/profile_picture.jpeg"],
+      "M.Sc. Data Science & AI student in Hamburg. Working student roles in data and ML, up to 20 h/week from January 2027.",
   },
   robots: {
     index: true,

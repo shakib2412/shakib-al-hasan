@@ -6,17 +6,36 @@ import { MapPin, Calendar, Award, Star, FileText, GraduationCap } from "lucide-r
 
 // ── Data ──
 
-const universityData = [
+const universityData: {
+  id: string;
+  title: string;
+  degree: string;
+  period: string;
+  location: string;
+  logo?: string;
+  highlights: string[];
+}[] = [
+  {
+    id: "uhh",
+    title: "Universität Hamburg",
+    degree: "M.Sc. Data Science and Artificial Intelligence",
+    period: "Oct 2026 – Sep 2028 (expected)",
+    location: "Hamburg, Germany",
+    logo: "/images/uhh-logo.png",
+    highlights: [
+      "Deputy student representative, DSAI Examination Board and Q-Circle (from Jan 2027)",
+    ],
+  },
   {
     id: "npu",
     title: "Northwestern Polytechnical University",
-    degree: "Master's in Software Engineering",
-    period: "Sep 2025 – Mar 2028",
+    degree: "M.Eng. Software Engineering",
+    period: "Sep 2025 – Aug 2026",
     location: "Xi'an, China",
     logo: "/images/nwpu-logo.png",
     highlights: [
-      "Xi'an City 'Belt and Road' Scholarship — First Prize",
-      "Currently enrolled, exploring research opportunities",
+      "Full scholarship: Xi'an City 'Belt and Road' Scholarship — First Prize",
+      "Left to join Universität Hamburg",
     ],
   },
   {
@@ -110,13 +129,22 @@ export default function EducationSection() {
                 <div className="sm:ml-16 bg-card border border-border rounded-xl p-6 hover:shadow-md transition-shadow duration-300">
                   {/* Header row */}
                   <div className="flex items-start gap-4 mb-4">
-                    <div className="relative w-14 h-14 flex-shrink-0 rounded-full bg-white dark:bg-gray-800 border border-border overflow-hidden shadow-sm">
-                      <Image
-                        src={edu.logo}
-                        alt={`${edu.title} logo`}
-                        fill
-                        className="object-contain p-1.5"
-                      />
+                    <div className="relative w-14 h-14 flex-shrink-0 rounded-full bg-white dark:bg-gray-800 border border-border overflow-hidden shadow-sm flex items-center justify-center">
+                      {edu.logo ? (
+                        <Image
+                          src={edu.logo}
+                          alt={`${edu.title} logo`}
+                          fill
+                          sizes="56px"
+                          className={
+                            edu.id === "uhh"
+                              ? "object-cover object-left" // wide wordmark: show only the red UHH square
+                              : "object-contain p-1.5"
+                          }
+                        />
+                      ) : (
+                        <span className="text-sm font-bold text-primary">UHH</span>
+                      )}
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="text-lg font-bold text-foreground leading-tight">
@@ -183,6 +211,7 @@ export default function EducationSection() {
                     src={edu.logo}
                     alt={`${edu.title} logo`}
                     fill
+                    sizes="40px"
                     className="object-contain p-1"
                   />
                 </div>

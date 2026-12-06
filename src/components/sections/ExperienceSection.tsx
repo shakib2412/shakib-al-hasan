@@ -1,5 +1,6 @@
 "use client";
 
+import type React from "react";
 import { motion } from "framer-motion";
 import {
   Calendar,
@@ -8,20 +9,53 @@ import {
   Database,
   Microscope,
   Briefcase,
+  Users,
 } from "lucide-react";
 
-const experienceData = [
+type ExpType = "research" | "industry" | "operations";
+
+const experienceData: {
+  id: string;
+  type: ExpType;
+  company: string;
+  position: string;
+  institution?: string;
+  period: string;
+  location: string;
+  icon: React.ComponentType<{ className?: string }>;
+  focus: string;
+  bullets: string[];
+  tech: string[];
+}[] = [
+  {
+    id: "pandora_shift",
+    type: "operations",
+    company: "Randstad Deutschland | Client: Pandora EMEA Distribution Centre",
+    position: "Warehouse Shift Supervisor",
+    period: "Nov 2026 – present",
+    location: "Hamburg, Germany",
+    icon: Users,
+    focus: "Team leadership, daily reporting, staff training",
+    bullets: [
+      "Lead shift teams in a high-volume fulfilment operation, allocating staff by order volume and performance",
+      "Report daily shift results to the client and the agency, and keep workforce records in both systems",
+      "Onboard and train new staff",
+    ],
+    tech: ["Team Leadership", "Reporting", "Workforce Planning"],
+  },
   {
     id: "scu_research",
-    type: "research" as const,
+    type: "research",
     company: "Computer Information Integration and Systems Laboratory",
-    position: "University Research Support Worker",
+    position: "Undergraduate Research Assistant",
     institution: "Sichuan University",
     period: "Sep 2024 – Sep 2025",
     location: "Chengdu, China",
     icon: Brain,
-    focus: "Deep Learning, Sentiment Analysis, Social Media Analytics",
+    focus: "Time Series Forecasting, Credit Risk, Deep Learning, Sentiment Analysis",
     bullets: [
+      "Built and tested PyTorch models for time series forecasting and credit risk",
+      "Cleaned datasets, ran benchmark experiments and wrote up results for two papers (IRDNet at IEEE ICKG 2025; credit scoring paper under review)",
       "Advanced sentiment analysis using deep learning across diverse social media datasets",
       "Independent data analysis and model evaluation for sentiment classification",
       "Supported innovative AI solutions that advanced ongoing research projects",
@@ -30,7 +64,7 @@ const experienceData = [
   },
   {
     id: "suncape",
-    type: "industry" as const,
+    type: "industry",
     company: "Chengdu Suncaper Data Co., Ltd.",
     position: "Data Engineer Intern",
     period: "Mar 2024 – Jul 2024",
@@ -60,7 +94,7 @@ export default function ExperienceSection() {
         >
           <h2 className="heading-lg text-foreground mb-3">Experience</h2>
           <p className="text-base text-muted-foreground max-w-2xl mx-auto">
-            Research and industry experience in deep learning, NLP, and big data
+            Shift leadership in Hamburg, plus research and industry work in deep learning, NLP and big data
           </p>
         </motion.div>
 

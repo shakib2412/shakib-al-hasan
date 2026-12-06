@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   Github,
   Database,
@@ -10,8 +11,20 @@ import {
   Box,
   ExternalLink,
   ArrowRight,
+  TrendingUp,
+  FileText,
 } from "lucide-react";
 import React from "react";
+
+interface CaseStudy {
+  problem: string;
+  data: string;
+  approach: string;
+  result: string;
+  image: string;
+  imageAlt: string;
+  imageCaption: string;
+}
 
 interface ProjectData {
   id: string;
@@ -22,46 +35,26 @@ interface ProjectData {
   description: string;
   technologies: string[];
   achievements: string[];
-  links: { github?: string; demo?: string };
+  links: { github?: string; demo?: string; paper?: string };
   icon: React.ComponentType<{ className?: string }>;
   color: string;
   type: string;
   highlight?: string;
+  highlightNote?: string;
+  caseStudy?: CaseStudy;
 }
 
-const projectsData: ProjectData[] = [
-  {
-    id: "suicidal-ideation-detection",
-    title: "Transformer-Based Suicidal Ideation Detection",
-    period: "Nov 2024 – May 2025",
-    category: "NLP, Deep Learning, BERT, Mental Health",
-    status: "Completed",
-    description:
-      "BERT-based NLP system for detecting suicidal ideation on social media, trained on 232k Reddit posts and outperforming 10 alternative models.",
-    technologies: ["Python", "PyTorch", "Hugging Face", "Scikit-learn", "Kaggle"],
-    achievements: [
-      "97.63% F1-score on suicidal ideation detection",
-      "Outperformed 10 ML/DL models in comparative analysis",
-      "Advanced NLP: tokenization, attention mechanisms, fine-tuning",
-      "Automated detection system for early mental health intervention",
-    ],
-    links: {
-      github: "https://github.com/shakib2412/suicidal-ideation-detection-transformers",
-    },
-    icon: Brain,
-    color: "from-purple-500 to-pink-600",
-    type: "Bachelor Thesis",
-    highlight: "97.63% F1-score",
-  },
+// ── Case studies (top 3) ──
+const caseStudies: ProjectData[] = [
   {
     id: "big-data-recommendation",
-    title: "Big Data Analysis & Recommendation System",
+    title: "Big Data Analysis & Recommendation System (Yelp)",
     period: "Feb 2024 – Jun 2024",
     category: "Big Data, PySpark, ML",
     status: "Completed",
     description:
       "End-to-end big data pipeline analyzing Yelp data with personalized recommendations and interactive dashboards.",
-    technologies: ["PySpark", "Python", "Apache Zeppelin", "HTML/CSS", "Linux"],
+    technologies: ["PySpark", "Python", "SQL", "Hadoop", "Apache Zeppelin", "HTML/CSS", "Linux"],
     achievements: [
       "End-to-end big data pipeline using PySpark",
       "Personalized recommendation engine",
@@ -73,8 +66,93 @@ const projectsData: ProjectData[] = [
     },
     icon: Database,
     color: "from-blue-500 to-indigo-600",
-    type: "Academic Project",
+    type: "Internship project · Suncaper",
+    highlight: "6 dashboard areas",
+    highlightNote: "business, ratings, reviews, check-ins, users, overview",
+    caseStudy: {
+      problem:
+        "Which businesses, categories and times draw Yelp users, and what would a user like to visit next?",
+      data: "The public Yelp dataset: businesses, reviews, ratings, check-ins and users.",
+      approach:
+        "Cleaned and queried the data with PySpark and SQL on Hadoop, built Apache Zeppelin dashboards for each analysis area, then added a web app with personalised recommendations and review sentiment.",
+      result:
+        "Dashboards for business, rating, review, check-in and user analysis, plus a working recommendation and sentiment web app. Built during my data engineering internship.",
+      image: "/images/projects/yelp-zeppelin-dashboard.png",
+      imageAlt: "Apache Zeppelin bar chart of rating frequency per Yelp business",
+      imageCaption: "Zeppelin dashboard: rating frequency per business",
+    },
   },
+  {
+    id: "irdnet",
+    title: "IRDNet: Time Series Forecasting (IEEE ICKG 2025)",
+    period: "Sep 2024 – 2025",
+    category: "Deep Learning, Time Series",
+    status: "Published",
+    description:
+      "Research on a forecasting model that splits a time series by frequency and models each part separately.",
+    technologies: ["Python", "PyTorch", "Time Series", "Benchmarking", "Linux"],
+    achievements: [],
+    links: {
+      paper: "https://ieeexplore.ieee.org/document/11392068",
+    },
+    icon: TrendingUp,
+    color: "from-sky-500 to-cyan-600",
+    type: "Research · CIIS Lab, Sichuan University",
+    highlight: "IEEE ICKG 2025",
+    highlightNote: "pp. 203–207",
+    caseStudy: {
+      problem:
+        "Complex forecasting models are slow and lose information in bottlenecks. Can a simpler backbone be both faster and more accurate?",
+      data: "Six public time series benchmark datasets.",
+      approach:
+        "IRDNet decomposes a series in the frequency domain into a stationary part and a residual part and models each with its own network path. My part: preparing datasets, running the benchmark experiments and analysing the results.",
+      result:
+        "Published at IEEE ICKG 2025 (pp. 203–207). The paper reports better accuracy and speed than the deep learning and statistical baselines it was compared with.",
+      image: "/images/projects/irdnet-overview.svg",
+      imageAlt: "Diagram: time series input, frequency-domain decomposition, stationary and residual paths, combined forecast",
+      imageCaption: "How IRDNet works, simplified",
+    },
+  },
+  {
+    id: "suicidal-ideation-detection",
+    title: "Transformer-Based Suicidal Ideation Detection",
+    period: "Nov 2024 – May 2025",
+    category: "NLP, Deep Learning, BERT, Mental Health",
+    status: "Completed",
+    description:
+      "BERT-based NLP system for detecting suicidal ideation on social media, trained on 232,000 Reddit posts; best of the 10 models compared.",
+    technologies: ["Python", "PyTorch", "Hugging Face", "Scikit-learn", "Kaggle"],
+    achievements: [
+      "97.63% F1-score on suicidal ideation detection",
+      "Best of 10 ML/DL/transformer models in a comparative analysis",
+      "Advanced NLP: tokenization, attention mechanisms, fine-tuning",
+      "Automated detection system for early mental health intervention",
+    ],
+    links: {
+      github: "https://github.com/shakib2412/suicidal-ideation-detection-transformers",
+    },
+    icon: Brain,
+    color: "from-purple-500 to-pink-600",
+    type: "Bachelor Thesis",
+    highlight: "97.63% F1-score",
+    highlightNote: "best of 10 models",
+    caseStudy: {
+      problem:
+        "Posts that show suicidal thoughts can be missed in large social media feeds. Can a model flag them reliably?",
+      data: "232,000 labelled Reddit posts, cleaned and balanced before training.",
+      approach:
+        "Compared 10 models: 4 classic ML (e.g. logistic regression, SVM), 3 deep learning (CNN, LSTM, CNN-LSTM) and 3 transformer models, then fine-tuned BERT with Hugging Face and PyTorch.",
+      result:
+        "BERT came out best with a 97.63% F1-score and 98% recall. The thesis received the highest thesis score.",
+      image: "/images/projects/thesis-bert-pr-curve.png",
+      imageAlt: "Precision-recall curve of the fine-tuned BERT model",
+      imageCaption: "Precision-recall curve of the fine-tuned BERT model",
+    },
+  },
+];
+
+// ── Other projects ──
+const otherProjects: ProjectData[] = [
   {
     id: "student-management-system",
     title: "Student Information Management System",
@@ -140,87 +218,113 @@ const projectsData: ProjectData[] = [
   },
 ];
 
-// --- Subcomponents (defined outside to avoid re-creation) ---
+// --- Subcomponents ---
 
-function FeaturedProject({ project }: { project: ProjectData }) {
-  const Icon = project.icon;
+function CaseStudyCard({ project, index }: { project: ProjectData; index: number }) {
+  const cs = project.caseStudy!;
+  const rows: [string, string][] = [
+    ["Problem", cs.problem],
+    ["Data", cs.data],
+    ["Approach", cs.approach],
+    ["Result", cs.result],
+  ];
 
   return (
-    <motion.div
+    <motion.article
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
+      transition={{ duration: 0.5 }}
       viewport={{ once: true }}
-      className="group"
+      className="rounded-2xl border border-border bg-card overflow-hidden hover:shadow-lg transition-shadow duration-300"
     >
-      <div className="shimmer-card rounded-2xl border border-border overflow-hidden bg-card hover:shadow-xl hover:shadow-primary/10 hover:border-primary/30 transition-all duration-300">
-        <div className="flex flex-col lg:flex-row">
-          {/* Gradient visual block */}
-          <div
-            className={`relative lg:w-2/5 min-h-[200px] lg:min-h-[320px] bg-gradient-to-br ${project.color} flex items-center justify-center p-8`}
-          >
-            <div className="absolute inset-0 opacity-10 pointer-events-none"
-              style={{
-                backgroundImage: "radial-gradient(circle at 30% 70%, rgba(255,255,255,0.2) 0%, transparent 50%)",
-              }}
+      <div className={`flex flex-col lg:flex-row ${index % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
+        {/* Image */}
+        <figure className="lg:w-5/12 bg-white border-b lg:border-b-0 lg:border-x border-border flex flex-col">
+          <div className="relative w-full h-48 sm:h-60 lg:h-auto lg:min-h-[300px] flex-1">
+            <Image
+              src={cs.image}
+              alt={cs.imageAlt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              className="object-contain p-4"
             />
-            <Icon className="h-20 w-20 lg:h-28 lg:w-28 text-white/90 drop-shadow-lg transition-transform duration-500 group-hover:scale-110" />
-            {/* Type badge */}
-            <span className="absolute top-4 left-4 px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white text-xs font-semibold tracking-wide uppercase">
-              {project.type}
-            </span>
+          </div>
+          <figcaption className="px-4 pb-3 text-xs text-gray-500 text-center">
+            {cs.imageCaption}
+          </figcaption>
+        </figure>
+
+        {/* Text */}
+        <div className="lg:w-7/12 p-6 lg:p-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary mb-2">
+            {project.type} · {project.period}
+          </p>
+          <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-3 leading-tight">
+            {project.title}
+          </h3>
+
+          {project.highlight && (
+            <div className="mb-4 inline-flex flex-wrap items-baseline gap-x-2 gap-y-0.5 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+              <span className="text-emerald-700 dark:text-emerald-400 text-sm font-bold whitespace-nowrap">
+                {project.highlight}
+              </span>
+              {project.highlightNote && (
+                <span className="text-emerald-700/80 dark:text-emerald-400/80 text-xs">
+                  {project.highlightNote}
+                </span>
+              )}
+            </div>
+          )}
+
+          <dl className="space-y-2.5 mb-5">
+            {rows.map(([label, text]) => (
+              <div key={label} className="grid grid-cols-[80px_1fr] gap-3 text-sm">
+                <dt className="font-semibold text-foreground">{label}</dt>
+                <dd className="text-muted-foreground leading-relaxed">{text}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="flex flex-wrap gap-1.5 mb-5">
+            {project.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="px-2.5 py-1 bg-secondary text-secondary-foreground text-xs font-medium rounded-md"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
 
-          {/* Content */}
-          <div className="lg:w-3/5 p-6 lg:p-8 flex flex-col justify-center">
-            <h3 className="text-xl lg:text-2xl font-bold text-foreground mb-2 leading-tight">
-              {project.title}
-            </h3>
-            <p className="text-muted-foreground text-sm lg:text-base mb-4 leading-relaxed">
-              {project.description}
-            </p>
-
-            {/* Key metric */}
-            {project.highlight && (
-              <div className="mb-4 inline-flex items-center gap-2 self-start px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
-                <span className="text-emerald-600 dark:text-emerald-400 text-sm font-bold">
-                  {project.highlight}
-                </span>
-                <span className="text-emerald-600/70 dark:text-emerald-400/70 text-xs">
-                  — outperformed 10 models
-                </span>
-              </div>
-            )}
-
-            {/* Tech tags */}
-            <div className="flex flex-wrap gap-1.5 mb-5">
-              {project.technologies.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 bg-secondary text-secondary-foreground text-xs font-medium rounded-md"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-
-            {/* Link */}
+          <div className="flex flex-wrap gap-4">
             {project.links.github && (
               <a
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4 transition-colors group/link"
+                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4 group/link"
               >
                 <Github className="h-4 w-4" />
-                View on GitHub
+                Code on GitHub
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
+              </a>
+            )}
+            {project.links.paper && (
+              <a
+                href={project.links.paper}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4 group/link"
+              >
+                <FileText className="h-4 w-4" />
+                Read the paper (IEEE Xplore)
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-1" />
               </a>
             )}
           </div>
         </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
 }
 
@@ -241,29 +345,37 @@ function ProjectCard({
       viewport={{ once: true }}
       className="group h-full"
     >
-      <div className="shimmer-card h-full rounded-2xl border border-border overflow-hidden bg-card hover:shadow-lg hover:shadow-primary/10 hover:border-primary/20 transition-all duration-300 hover:-translate-y-1 flex flex-col">
-        {/* Gradient header */}
+      <div className="h-full rounded-2xl border border-border overflow-hidden bg-card hover:shadow-lg hover:border-primary/20 transition-all duration-300 hover:-translate-y-1 flex flex-col">
+        {/* Header */}
         <div
-          className={`relative h-36 bg-gradient-to-br ${project.color} flex items-center justify-center`}
+          className={`relative h-28 bg-gradient-to-br ${project.color} flex items-center justify-center`}
         >
-          <Icon className="h-12 w-12 text-white/90 drop-shadow-md transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3" />
-          <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-white/20 backdrop-blur-sm rounded-full text-white text-[11px] font-semibold tracking-wide uppercase">
+          <Icon className="h-10 w-10 text-white/90" />
+          <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-black/20 rounded-full text-white text-[11px] font-semibold tracking-wide uppercase">
             {project.type}
           </span>
         </div>
 
         {/* Content */}
         <div className="flex-1 p-5 flex flex-col">
-          <h3 className="text-base font-bold text-foreground mb-1.5 leading-snug line-clamp-2">
+          <h3 className="text-base font-bold text-foreground mb-1 leading-snug">
             {project.title}
           </h3>
-          <p className="text-muted-foreground text-sm mb-4 leading-relaxed line-clamp-2 flex-1">
+          <p className="text-xs text-muted-foreground mb-2">{project.period}</p>
+          <p className="text-muted-foreground text-sm mb-3 leading-relaxed">
             {project.description}
           </p>
+          <ul className="space-y-1 mb-4 flex-1">
+            {project.achievements.map((a) => (
+              <li key={a} className="flex items-start gap-2 text-xs text-muted-foreground">
+                <span className="w-1 h-1 rounded-full bg-primary flex-shrink-0 mt-1.5" />
+                {a}
+              </li>
+            ))}
+          </ul>
 
-          {/* Tech tags */}
           <div className="flex flex-wrap gap-1.5 mb-4">
-            {project.technologies.slice(0, 4).map((tech) => (
+            {project.technologies.map((tech) => (
               <span
                 key={tech}
                 className="px-2 py-0.5 bg-secondary text-secondary-foreground text-xs font-medium rounded-md"
@@ -271,20 +383,14 @@ function ProjectCard({
                 {tech}
               </span>
             ))}
-            {project.technologies.length > 4 && (
-              <span className="px-2 py-0.5 bg-secondary text-muted-foreground text-xs rounded-md">
-                +{project.technologies.length - 4}
-              </span>
-            )}
           </div>
 
-          {/* Link */}
           {project.links.github && (
             <a
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4 transition-colors group/link mt-auto"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4 group/link mt-auto"
             >
               <Github className="h-3.5 w-3.5" />
               GitHub
@@ -300,9 +406,6 @@ function ProjectCard({
 // --- Main Section ---
 
 export default function ProjectsSection() {
-  const featured = projectsData[0];
-  const rest = projectsData.slice(1);
-
   return (
     <section id="projects" className="py-20 lg:py-32 bg-secondary/10">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -316,19 +419,22 @@ export default function ProjectsSection() {
         >
           <h2 className="heading-lg text-foreground mb-3">Featured Projects</h2>
           <p className="text-base text-muted-foreground max-w-2xl mx-auto">
-            From NLP research to game development — selected work across AI,
-            big data, and computer graphics
+            Three projects in detail: a big data pipeline, a published forecasting model and my
+            bachelor thesis. Smaller projects follow below.
           </p>
         </motion.div>
 
-        {/* Featured project */}
-        <div className="mb-8">
-          <FeaturedProject project={featured} />
+        {/* Case studies */}
+        <div className="space-y-8 mb-16">
+          {caseStudies.map((project, index) => (
+            <CaseStudyCard key={project.id} project={project} index={index} />
+          ))}
         </div>
 
-        {/* Project grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {rest.map((project, index) => (
+        {/* Other projects */}
+        <h3 className="text-xl font-bold text-foreground mb-6">Other projects</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {otherProjects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>

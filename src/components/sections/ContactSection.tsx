@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Mail,
-  Phone,
   MapPin,
   Send,
   Github,
@@ -25,17 +24,17 @@ const contactInfo = [
     color: "from-blue-500 to-blue-600",
   },
   {
-    icon: Phone,
-    label: "Phone",
-    value: "+86 18615745061",
-    href: "tel:+8618615745061",
-    color: "from-green-500 to-green-600",
+    icon: Linkedin,
+    label: "LinkedIn",
+    value: "linkedin.com/in/shakibalhasan",
+    href: "https://www.linkedin.com/in/shakibalhasan",
+    color: "from-sky-500 to-blue-600",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Xi'an, China",
-    href: "https://maps.google.com?q=Xi'an,China",
+    value: "Hamburg, Germany",
+    href: "https://maps.google.com?q=Hamburg,Germany",
     color: "from-purple-500 to-purple-600",
   },
 ];
@@ -207,8 +206,8 @@ export default function ContactSection() {
                     </span>
                   </div>
                   <p className="text-sm text-muted-foreground mt-1">
-                    Open to research opportunities and software engineering
-                    roles
+                    Looking for working student roles in data and machine
+                    learning, up to 20 h/week from January 2027
                   </p>
                 </div>
               </div>
@@ -268,13 +267,15 @@ export default function ContactSection() {
                   <p className="text-sm text-muted-foreground">Or reach out via:</p>
                   <div className="flex gap-2 flex-wrap">
                     <motion.a
-                      href="tel:+8618615745061"
+                      href="https://github.com/shakib2412"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="flex items-center gap-2 px-4 py-2 bg-secondary hover:bg-secondary/80 border border-border rounded-lg text-sm font-medium transition-all duration-300"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
                     >
-                      <Phone className="h-4 w-4" />
-                      Call
+                      <Github className="h-4 w-4" />
+                      GitHub
                     </motion.a>
                     <motion.a
                       href="https://www.linkedin.com/in/shakibalhasan"

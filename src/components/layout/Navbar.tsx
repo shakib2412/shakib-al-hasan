@@ -9,7 +9,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -44,15 +44,15 @@ export default function Navbar() {
   const handleDownloadCV = () => {
     try {
       const link = document.createElement("a");
-      link.href = "/resume/resume_shakib.pdf";
-      link.download = "resume_shakib.pdf";
+      link.href = "/resume/CV_Shakib_Al_Hasan.pdf";
+      link.download = "CV_Shakib_Al_Hasan.pdf";
       link.style.display = "none";
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
     } catch {
       // Fallback: open in new tab
-      window.open("/resume/resume_shakib.pdf", "_blank");
+      window.open("/resume/CV_Shakib_Al_Hasan.pdf", "_blank");
     }
   };
 
@@ -129,12 +129,13 @@ export default function Navbar() {
 
             {/* Theme Toggle */}
             <motion.button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")} // Toggle between themes
+              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} // Toggle between themes
+              aria-label="Toggle dark mode"
               className="p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              {mounted && theme === "dark" ? (
+              {mounted && resolvedTheme === "dark" ? (
                 <Sun className="h-5 w-5" />
               ) : (
                 <Moon className="h-5 w-5" />
@@ -144,6 +145,8 @@ export default function Navbar() {
             {/* Mobile Menu Button */}
             <motion.button
               onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
               className="lg:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors duration-300"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}

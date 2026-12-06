@@ -36,13 +36,16 @@ const statDefs: StatDef[] = [
 ];
 
 function StatCounter({ target, decimals, suffix, label }: StatDef) {
-  const [display, setDisplay] = useState("0");
+  // Start with the real value so the server-rendered HTML (and no-JS / bots / LinkedIn previews)
+  // never shows 0. The count-up only runs in the browser, and only if the user allows motion.
+  const [display, setDisplay] = useState(target.toFixed(decimals));
   const [animated, setAnimated] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -90,19 +93,12 @@ function StatCounter({ target, decimals, suffix, label }: StatDef) {
 // ── Main component ──
 
 export default function HeroSection() {
-  const handleDownloadCV = () => {
-    try {
-      const link = document.createElement("a");
-      link.href = "/resume/resume_shakib.pdf";
-      link.download = "resume_shakib.pdf";
-      link.style.display = "none";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    } catch {
-      window.open("/resume/resume_shakib.pdf", "_blank");
-    }
-  };
+  // Typed line: show a real phrase in the server HTML, start typing only after mount
+  const [typedReady, setTypedReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setTypedReady(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -136,46 +132,34 @@ export default function HeroSection() {
 
       {/* Animated floating blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute -top-48 -right-48 w-[500px] h-[500px] bg-blue-400/20 dark:bg-blue-500/10 rounded-full blur-3xl"
-          animate={{ scale: [1, 1.15, 1], x: [0, 25, 0], y: [0, -20, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        {/* CSS animations (globals.css) instead of JS: same look, no main-thread work */}
+        <div
+          className="hero-blob absolute -top-48 -right-48 w-[500px] h-[500px] bg-blue-400/20 dark:bg-blue-500/10 rounded-full blur-3xl"
+          style={{ animationDuration: "9s" }}
         />
-        <motion.div
-          className="absolute -bottom-48 -left-48 w-[500px] h-[500px] bg-purple-400/20 dark:bg-purple-500/10 rounded-full blur-3xl"
-          animate={{ scale: [1, 1.2, 1], x: [0, -20, 0], y: [0, 25, 0] }}
-          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+        <div
+          className="hero-blob absolute -bottom-48 -left-48 w-[500px] h-[500px] bg-purple-400/20 dark:bg-purple-500/10 rounded-full blur-3xl"
+          style={{ animationDuration: "11s", animationDelay: "2s" }}
         />
-        <motion.div
-          className="absolute top-1/3 left-1/4 w-72 h-72 bg-pink-400/10 dark:bg-pink-500/5 rounded-full blur-3xl"
-          animate={{ scale: [1, 1.3, 1], x: [0, 35, 0], y: [0, -35, 0] }}
-          transition={{ duration: 13, repeat: Infinity, ease: "easeInOut", delay: 4 }}
+        <div
+          className="hero-blob absolute top-1/3 left-1/4 w-72 h-72 bg-pink-400/10 dark:bg-pink-500/5 rounded-full blur-3xl"
+          style={{ animationDuration: "13s", animationDelay: "4s" }}
         />
       </div>
 
       {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {particles.map((p) => (
-          <motion.div
+          <div
             key={p.id}
-            className="absolute rounded-full bg-blue-500/30 dark:bg-blue-400/20"
+            className="hero-particle absolute rounded-full bg-blue-500/30 dark:bg-blue-400/20"
             style={{
               left: `${p.x}%`,
               top: `${p.y}%`,
               width: p.size,
               height: p.size,
-            }}
-            animate={{
-              y: [0, -18, 0, 12, 0],
-              x: [0, 8, -6, 4, 0],
-              opacity: [0.3, 0.7, 0.4, 0.8, 0.3],
-              scale: [1, 1.4, 1, 1.2, 1],
-            }}
-            transition={{
-              duration: p.dur,
-              delay: p.delay,
-              repeat: Infinity,
-              ease: "easeInOut",
+              animationDuration: `${p.dur}s`,
+              animationDelay: `${p.delay}s`,
             }}
           />
         ))}
@@ -189,7 +173,7 @@ export default function HeroSection() {
           <motion.div
             className="text-center lg:text-left pt-16 lg:pt-20 lg:col-span-8"
             variants={containerVariants}
-            initial="hidden"
+            initial={false}
             animate="visible"
           >
             {/* Availability badge */}
@@ -199,7 +183,7 @@ export default function HeroSection() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
                 </span>
-                Available for opportunities
+                Open to working student roles · Hamburg
               </span>
             </motion.div>
 
@@ -218,19 +202,23 @@ export default function HeroSection() {
             <motion.div variants={itemVariants} className="mb-6 flex justify-center lg:justify-start">
               <div className="text-lg sm:text-xl font-semibold text-gray-600 dark:text-gray-300 flex items-center gap-2 flex-wrap">
                 <span>Specializing in</span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 min-w-[220px] text-left">
-                  <ReactTyped
-                    strings={[
-                      "Natural Language Processing",
-                      "Deep Learning",
-                      "Transformer Models",
-                      "AI Research",
-                      "Big Data Analytics",
-                    ]}
-                    typeSpeed={55}
-                    backSpeed={35}
-                    loop
-                  />
+                <span className="block sm:inline-block w-full sm:w-auto h-7 sm:h-auto whitespace-nowrap text-blue-700 dark:text-blue-400 min-w-[220px] text-center lg:text-left">
+                  {typedReady ? (
+                    <ReactTyped
+                      strings={[
+                        "Deep Learning",
+                        "Transformer Models",
+                        "AI Research",
+                        "Big Data Analytics",
+                        "Natural Language Processing",
+                      ]}
+                      typeSpeed={55}
+                      backSpeed={35}
+                      loop
+                    />
+                  ) : (
+                    "Natural Language Processing"
+                  )}
                 </span>
               </div>
             </motion.div>
@@ -238,7 +226,10 @@ export default function HeroSection() {
             {/* Bio */}
             <motion.div variants={itemVariants} className="mb-8">
               <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                MS student at Northwestern Polytechnical University, Xi&apos;an. Graduated from Sichuan University with a BE in Software Engineering (CGPA 3.71). Published IEEE researcher focused on intelligent systems and social media AI.
+                <span className="block text-lg font-medium text-gray-800 dark:text-gray-200 mb-2">
+                  M.Sc. Data Science &amp; AI student at Universität Hamburg. Looking for working student roles in data and machine learning, up to 20&nbsp;h/week from January 2027.
+                </span>
+                B.Eng. in Software Engineering from Sichuan University (CGPA 3.71), co-author of an IEEE ICKG 2025 paper on time series forecasting, and currently leading warehouse shift teams in Hamburg.
               </p>
             </motion.div>
 
@@ -254,27 +245,38 @@ export default function HeroSection() {
               variants={itemVariants}
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8"
             >
-              <motion.button
-                onClick={handleDownloadCV}
-                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-3.5 rounded-full font-semibold text-base shadow-lg hover:shadow-xl hover:shadow-blue-500/25 transition-all duration-300 flex items-center justify-center gap-2.5 group"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
+              <motion.a
+                href="/resume/CV_Shakib_Al_Hasan.pdf"
+                download="CV_Shakib_Al_Hasan.pdf"
+                className="bg-blue-700 hover:bg-blue-800 text-white px-7 py-3.5 rounded-full font-semibold text-base shadow-md transition-colors duration-300 flex items-center justify-center gap-2.5"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
               >
-                <Download className="h-4 w-4 group-hover:animate-bounce" />
+                <Download className="h-4 w-4" />
                 Download CV
-              </motion.button>
+              </motion.a>
 
-              <motion.button
-                onClick={() =>
-                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
-                }
-                className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-3.5 rounded-full font-semibold text-base transition-all duration-300 flex items-center justify-center gap-2.5"
-                whileHover={{ scale: 1.05, y: -2 }}
-                whileTap={{ scale: 0.95 }}
+              <motion.a
+                href="mailto:100shakibalhasan@gmail.com"
+                className="border-2 border-blue-700 text-blue-700 dark:text-blue-300 dark:border-blue-400 hover:bg-blue-700 hover:text-white px-7 py-3.5 rounded-full font-semibold text-base transition-colors duration-300 flex items-center justify-center gap-2.5"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
               >
                 <Mail className="h-4 w-4" />
-                Let&apos;s Connect
-              </motion.button>
+                Email
+              </motion.a>
+
+              <motion.a
+                href="https://www.linkedin.com/in/shakibalhasan"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-2 border-blue-700 text-blue-700 dark:text-blue-300 dark:border-blue-400 hover:bg-blue-700 hover:text-white px-7 py-3.5 rounded-full font-semibold text-base transition-colors duration-300 flex items-center justify-center gap-2.5"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
+              >
+                <Linkedin className="h-4 w-4" />
+                LinkedIn
+              </motion.a>
             </motion.div>
 
             {/* Social Links */}
@@ -303,18 +305,14 @@ export default function HeroSection() {
           {/* Right Column - Profile Image */}
           <motion.div
             className="flex justify-center lg:justify-end relative lg:col-span-4"
-            initial={{ opacity: 0, scale: 0.9, x: 30 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
             {/* Rotating dashed ring */}
-            <motion.div
-              className="absolute inset-0 flex items-center justify-center pointer-events-none"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            >
+            <div className="hero-spin absolute inset-0 flex items-center justify-center pointer-events-none">
               <div className="w-[340px] h-[340px] sm:w-[400px] sm:h-[400px] rounded-lg border-2 border-dashed border-blue-300/40 dark:border-blue-500/20" />
-            </motion.div>
+            </div>
 
             {/* Glow behind image */}
             <div className="absolute inset-0 w-96 h-96 bg-gradient-to-br from-blue-400/20 via-purple-400/20 to-pink-400/20 rounded-lg blur-3xl" />
@@ -344,7 +342,7 @@ export default function HeroSection() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        onClick={() => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" })}
+        onClick={() => document.getElementById("education")?.scrollIntoView({ behavior: "smooth" })}
       >
         <span className="text-xs text-gray-400 dark:text-gray-500 tracking-widest uppercase">Scroll</span>
         <motion.div

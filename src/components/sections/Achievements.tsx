@@ -20,7 +20,7 @@ const scholarships = [
   {
     title: "Xi'an City \"Belt and Road\" International Students Scholarship — First Prize",
     institution: "Northwestern Polytechnical University",
-    period: "Sep 2025 – Mar 2028",
+    period: "Sep 2025 – Aug 2026",
     detail: "Full tuition, accommodation, and 2,000 RMB/month stipend for 12 months.",
   },
   {
@@ -32,6 +32,7 @@ const scholarships = [
 ];
 
 const activities = [
+  { title: "Deputy Student Representative, DSAI Examination Board and Q-Circle", org: "Universität Hamburg", period: "From Jan 2027", icon: Users },
   { title: "Excellent Performer — Culture Bridge New Year Gala", org: "Northwestern Polytechnical University", period: "Dec 2025", icon: Trophy },
   { title: "Aspire Leaders Program", org: "Harvard / Aspire Institute", period: "Mar 2025", icon: GraduationCap },
   { title: "Captain, Sichuan University Cricket Team", org: "SCU Sports", period: "2023 – 2024", icon: Trophy },
@@ -41,9 +42,10 @@ const activities = [
 ];
 
 const languages = [
+  { lang: "Bengali", level: "Native" },
   { lang: "English", level: "C1 — Advanced" },
-  { lang: "Chinese", level: "B2 — Intermediate" },
-  { lang: "German", level: "A1 — Elementary" },
+  { lang: "German", level: "A1 — taking classes" },
+  { lang: "Chinese", level: "HSK 3" },
 ];
 
 const certifications = [
