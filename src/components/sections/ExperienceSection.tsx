@@ -72,6 +72,7 @@ const experienceData: {
     period: "Mar 2024 – Jul 2024",
     location: "Chengdu, China",
     icon: Database,
+    logo: "/images/suncaper-logo.png",
     focus: "Big Data Analytics, Machine Learning, Business Intelligence",
     bullets: [
       "Comprehensive data analysis on Yelp dataset using PySpark — business trends, customer behavior, sentiment",
