@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   description:
     "M.Sc. Data Science & AI student at Universität Hamburg. Looking for working student roles in data and machine learning, up to 20 h/week from January 2027. Projects, IEEE ICKG 2025 paper and CV.",
   keywords: [
-    "SHAKIB AL HASAN",
+    "Shakib Al Hasan",
     "Data Scientist",
     "AI Engineer",
     "Machine Learning",
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     "Python",
     "Research",
   ],
-  authors: [{ name: "SHAKIB AL HASAN" }],
-  creator: "SHAKIB AL HASAN",
+  authors: [{ name: "Shakib Al Hasan" }],
+  creator: "Shakib Al Hasan",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
