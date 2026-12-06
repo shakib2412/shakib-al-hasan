@@ -13,6 +13,7 @@ const universityData: {
   period: string;
   location: string;
   logo?: string;
+  wideLogo?: boolean; // full wordmark: shown in a wide white box instead of the round badge
   highlights: string[];
 }[] = [
   {
@@ -21,7 +22,8 @@ const universityData: {
     degree: "M.Sc. Data Science and Artificial Intelligence",
     period: "Oct 2026 – Sep 2028 (expected)",
     location: "Hamburg, Germany",
-    logo: "/images/uhh-mark.png",
+    logo: "/images/uhh-logo.png",
+    wideLogo: true,
     highlights: [
       "Deputy student representative, DSAI Examination Board and Q-Circle (from Jan 2027)",
     ],
@@ -128,15 +130,25 @@ export default function EducationSection() {
 
                 <div className="sm:ml-16 bg-card border border-border rounded-xl p-6 hover:shadow-md transition-shadow duration-300">
                   {/* Header row */}
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="relative w-14 h-14 flex-shrink-0 rounded-full bg-white dark:bg-gray-800 border border-border overflow-hidden shadow-sm flex items-center justify-center">
+                  <div
+                    className={`flex gap-4 mb-4 ${
+                      edu.wideLogo ? "flex-col sm:flex-row sm:items-center items-start" : "items-start"
+                    }`}
+                  >
+                    <div
+                      className={
+                        edu.wideLogo
+                          ? "relative h-14 w-[184px] flex-shrink-0 rounded-lg bg-white border border-border overflow-hidden shadow-sm"
+                          : "relative w-14 h-14 flex-shrink-0 rounded-full bg-white dark:bg-gray-800 border border-border overflow-hidden shadow-sm flex items-center justify-center"
+                      }
+                    >
                       {edu.logo ? (
                         <Image
                           src={edu.logo}
                           alt={`${edu.title} logo`}
                           fill
-                          sizes="56px"
-                          className="object-contain p-1.5"
+                          sizes={edu.wideLogo ? "184px" : "56px"}
+                          className={edu.wideLogo ? "object-contain px-2.5 py-1.5" : "object-contain p-1.5"}
                         />
                       ) : (
                         <span className="text-sm font-bold text-primary">UHH</span>
