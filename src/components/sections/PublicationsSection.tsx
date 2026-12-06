@@ -21,7 +21,7 @@ const publicationsData = [
     id: "ickg-2025",
     title:
       "IRDNet: Invariant and Residual Dynamic Decomposition Neural Network for Time Series Forecasting",
-    authors: "Chenyang Li, Xuanzhi Feng, Chao Li, Xuefeng Ding, Yuming Jiang, Shakib Al Hasan",
+    authors: "Chenyang Li, Xuanzhi Feng, Chao Li, Xuefeng Ding, Yuming Jiang, Shakib Al Hasan, Dasha Hu",
     conference: "IEEE International Conference on Knowledge Graph (ICKG 2025)",
     location: "Published",
     year: "2025",
