@@ -1,295 +1,65 @@
-# Shakib Al Hasan - Portfolio Website
+# Shakib Al Hasan · Portfolio
 
-A modern, fully responsive portfolio website built with **Next.js 14**, **React 18**, **TypeScript**, and **Tailwind CSS**.
+Personal portfolio of Shakib Al Hasan, M.Sc. Data Science and Artificial Intelligence student at Universität Hamburg.
 
-**[Live Demo](https://shakibalhasan.vercel.app/)** | **[GitHub Repository](https://github.com/shakib2412/shakib-al-hasan)** | **[LinkedIn](https://www.linkedin.com/in/shakibalhasan/)** | **[Email](mailto:100shakibalhasan@gmail.com)**
+**Live:** https://shakibalhasan.vercel.app
 
----
+## Contents
 
-## ✨ Features
+| Section | What it shows |
+|---|---|
+| Hero | Short intro, CV download, contact links |
+| Education | Universität Hamburg, NWPU, Sichuan University, HSC, SSC |
+| Experience | Warehouse shift supervisor (Hamburg), research assistant (CIIS Lab, SCU), data engineering intern (Suncaper) |
+| Publications | IRDNet (IEEE ICKG 2025), credit scoring paper (under review) |
+| Projects | Three case studies (Yelp big data, IRDNet, bachelor thesis) and three smaller projects |
+| Skills | Languages, ML, big data, databases, analytics, tools |
+| Awards & Activities | Scholarships, activities, languages, certification |
+| Beyond the Code | Interests |
+| Contact | Email, LinkedIn, social links |
 
-- **Responsive Design** - Mobile-first approach, optimized for all devices
-- **Smooth Animations** - Framer Motion for engaging interactions
-- **TypeScript** - Type-safe development
-- **Dark Mode Ready** - CSS variables for theming
-- **SEO Optimized** - Semantic HTML, meta tags, sitemap
-- **High Performance** - Image optimization, code splitting, lazy loading
-- **Accessible** - WCAG 2.1 compliant
+## Tech stack
 
----
+- [Next.js 15](https://nextjs.org/) (App Router, the page is prerendered as static HTML), React 19, TypeScript
+- [Tailwind CSS 3](https://tailwindcss.com/), [Framer Motion](https://www.framer.com/motion/), [Lucide](https://lucide.dev/) icons
+- `next-themes` for light and dark mode
+- Hosted on [Vercel](https://vercel.com/) with Vercel Analytics; every push to `main` deploys
 
-## 🛠 Tech Stack
-
-| Category | Technology |
-|----------|-----------|
-| Framework | [Next.js 14](https://nextjs.org/) |
-| Language | [TypeScript](https://www.typescriptlang.org/) |
-| Styling | [Tailwind CSS](https://tailwindcss.com/) |
-| Animation | [Framer Motion](https://www.framer.com/motion/) |
-| Icons | [Lucide React](https://lucide.dev/) |
-| Deployment | [Vercel](https://vercel.com/) |
-
----
-
-## 📁 Project Structure
+## Project structure
 
 ```
 src/
 ├── app/
-│   ├── layout.tsx
-│   ├── page.tsx
+│   ├── layout.tsx            # fonts, metadata, theme provider
+│   ├── page.tsx              # section order
+│   ├── opengraph-image.tsx   # link preview image
+│   ├── robots.ts, sitemap.ts
 │   └── globals.css
-├── components/
-│   ├── layout/
-│   ├── sections/
-│   │   ├── HeroSection.tsx
-│   │   ├── AboutSection.tsx
-│   │   ├── EducationSection.tsx
-│   │   ├── ExperienceSection.tsx
-│   │   ├── ProjectsSection.tsx
-│   │   ├── AchievementsSection.tsx
-│   │   ├── PublicationsSection.tsx
-│   │   └── ContactSection.tsx
-│   └── ui/
-└── lib/
+└── components/
+    ├── layout/               # Navbar, Footer
+    └── sections/             # one file per section, content is inline data
 public/
-└── images/
+├── images/                   # profile photo, university logos, projects/
+└── resume/CV_Shakib_Al_Hasan.pdf
 ```
 
----
+To change content, edit the data array at the top of the matching file in `src/components/sections/`.
 
-## 🚀 Quick Start
+## Run locally
 
-### Prerequisites
-- Node.js 18+
-- npm or yarn
-
-### Installation
+Requires Node.js 18.18 or newer.
 
 ```bash
-# Clone repository
-git clone https://github.com/shakib2412/shakib-al-hasan.git
-cd shakib-al-hasan
-
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the build
 ```
 
-Visit `http://localhost:3000`
+## Quality
 
-### Build & Deploy
+Lighthouse on the production build (December 2026): accessibility 100, SEO 100, best practices 96, performance 99 on desktop and 72 on mobile.
 
-```bash
-# Build for production
-npm run build
+## License
 
-# Start production server
-npm start
-```
-
----
-
-## 📝 Customization
-
-### Update Personal Information
-
-**Hero Section**: Edit `src/components/sections/HeroSection.tsx`
-```tsx
-const heroData = {
-  title: "Your Name",
-  subtitle: "Your Title",
-};
-```
-
-### Add Projects
-
-**Projects Section**: Edit `src/components/sections/ProjectsSection.tsx`
-```tsx
-const projectsData = [
-  {
-    id: "project-id",
-    title: "Project Title",
-    period: "Start – End",
-    category: "Category",
-    description: "Description",
-    technologies: ["Tech1", "Tech2"],
-    achievements: ["Achievement"],
-    links: { github: "url" },
-    icon: IconName,
-    color: "from-blue-500 to-indigo-600",
-  },
-];
-```
-
-### Update Images
-
-1. Add images to `public/images/`
-2. Reference in component data: `logo: "/images/filename.png"`
-
-### Change Colors
-
-Edit `src/app/globals.css`:
-```css
-:root {
-  --primary: 59 130 246; /* Blue */
-  --primary-foreground: 255 255 255;
-}
-```
-
-Use Tailwind gradients: `from-blue-500 to-indigo-600`
-
----
-
-## 📄 Portfolio Sections
-
-| Section | Description |
-|---------|-------------|
-| **Hero** | Introduction and CTA |
-| **About** | Professional background |
-| **Education** | SSC, HSC, Bachelor's Degree |
-| **Experience** | Professional work history |
-| **Projects** | 5 featured projects (NLP, Big Data, Game Dev, Graphics) |
-| **Achievements** | Awards, scholarships, activities, languages, certifications |
-| **Publications** | Research and articles |
-| **Contact** | Contact methods and form |
-
----
-
-## 🚀 Deployment
-
-### Deploy to Vercel (Recommended)
-
-```bash
-npm install -g vercel
-vercel
-```
-
-Or connect GitHub repository to [Vercel Dashboard](https://vercel.com/)
-
-### Deploy to Netlify
-
-```bash
-npm run build
-# Upload 'out' folder to Netlify
-```
-
-### Deploy to GitHub Pages
-
-```bash
-npm run build
-npm run export
-# Push 'out' folder to gh-pages branch
-```
-
----
-
-## 📊 Portfolio Highlights
-
-- **Education**: Bachelor's from Sichuan University (CGPA: 3.71/4.00)
-- **Awards**: Xi'an City "Belt and Road" Scholarship, Chinese Government Scholarship
-- **Projects**: 5 major projects with NLP, Big Data, Game Development, Computer Graphics
-- **Languages**: English (C1), Chinese (B2), German (A1)
-- **Certifications**: ML: Regression and Classification (DeepLearning.AI & Stanford)
-
----
-
-## 🔗 Quick Links
-
-| Link | URL |
-|------|-----|
-| Portfolio | https://shakibalhasan.vercel.app/ |
-| GitHub | https://github.com/shakib2412/shakib-al-hasan |
-| GitHub Profile | https://github.com/shakib2412 |
-| LinkedIn | https://www.linkedin.com/in/shakibalhasan/ |
-| Email | 100shakibalhasan@gmail.com |
-| ML Project | https://github.com/shakib2412/suicidal-ideation-detection-transformers |
-| Big Data Project | https://github.com/shakib2412/Yelp-Data-Visualization |
-| Game Development | https://github.com/shakib2412/Soldier-of-Fortune-Game |
-| 3D Graphics | https://github.com/shakib2412/Interactive-Hierarchical-Modeling---OpenGL-Puppet |
-
----
-
-## ⚡ Performance
-
-- **Lighthouse Scores**: Performance 95+, Accessibility 95+, Best Practices 95+, SEO 100
-- **Image Optimization**: WebP format, lazy loading
-- **Code Splitting**: Route-based and dynamic imports
-- **CSS Optimization**: Tailwind CSS tree-shaking, minification
-
----
-
-## 🌐 Browser Support
-
-- Chrome (latest) ✅
-- Firefox (latest) ✅
-- Safari (latest) ✅
-- Edge (latest) ✅
-- Mobile browsers ✅
-
----
-
-## 🐛 Troubleshooting
-
-**Port 3000 already in use?**
-```bash
-npm run dev -- -p 3001
-```
-
-**Tailwind styles not working?**
-```bash
-rm -rf .next node_modules
-npm install
-npm run dev
-```
-
-**Build errors?**
-```bash
-npm run build
-# Check for TypeScript errors in terminal
-```
-
----
-
-## 📦 Dependencies
-
-```json
-{
-  "next": "^14.0.0",
-  "react": "^18.2.0",
-  "react-dom": "^18.2.0",
-  "framer-motion": "^10.16.0",
-  "tailwindcss": "^3.3.0",
-  "lucide-react": "^0.263.1"
-}
-```
-
----
-
-## 📄 License
-
-MIT License - See [LICENSE](LICENSE) file
-
----
-
-## 📞 Contact & Support
-
-- **Email**: [100shakibalhasan@gmail.com](mailto:100shakibalhasan@gmail.com)
-- **GitHub Issues**: [Report bugs](https://github.com/shakib2412/shakib-al-hasan/issues)
-- **LinkedIn**: [Connect](https://www.linkedin.com/in/shakibalhasan/)
-
----
-
-## 🙏 Acknowledgments
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [React Documentation](https://react.dev)
-- [Tailwind CSS](https://tailwindcss.com)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Vercel](https://vercel.com)
-
----
-
-**Version**: 1.0.0 | **Last Updated**: November 2024 | **Maintainer**: [Shakib Al Hasan](https://github.com/shakib2412)
+MIT. The site started from an open-source template by Arijit Samal; see [LICENSE](LICENSE).

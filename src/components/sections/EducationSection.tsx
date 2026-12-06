@@ -44,7 +44,7 @@ const universityData: {
     id: "scu",
     title: "Sichuan University",
     degree: "Bachelor of Engineering in Software Engineering",
-    period: "Sep 2021 – June 2025",
+    period: "Sep 2021 – Jun 2025",
     location: "Chengdu, China",
     logo: "/images/scu-logo.png",
     highlights: [
