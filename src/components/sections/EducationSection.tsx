@@ -21,7 +21,7 @@ const universityData: {
     degree: "M.Sc. Data Science and Artificial Intelligence",
     period: "Oct 2026 – Sep 2028 (expected)",
     location: "Hamburg, Germany",
-    logo: "/images/uhh-logo.png",
+    logo: "/images/uhh-mark.png",
     highlights: [
       "Deputy student representative, DSAI Examination Board and Q-Circle (from Jan 2027)",
     ],
@@ -136,11 +136,7 @@ export default function EducationSection() {
                           alt={`${edu.title} logo`}
                           fill
                           sizes="56px"
-                          className={
-                            edu.id === "uhh"
-                              ? "object-cover object-left" // wide wordmark: show only the red UHH square
-                              : "object-contain p-1.5"
-                          }
+                          className="object-contain p-1.5"
                         />
                       ) : (
                         <span className="text-sm font-bold text-primary">UHH</span>
