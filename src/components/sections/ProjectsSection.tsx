@@ -44,6 +44,7 @@ interface ProjectData {
   caseStudy?: CaseStudy;
   image?: string; // card header screenshot (other projects)
   imageAlt?: string;
+  imagePosition?: string; // Tailwind object-position class, default object-top
 }
 
 // ── Case studies (top 3) ──
@@ -159,15 +160,15 @@ const otherProjects: ProjectData[] = [
     id: "student-management-system",
     title: "Student Information Management System",
     period: "Mar 2024 – Jun 2024",
-    category: "Database, Python, Visualization",
+    category: "Database, Python, GUI",
     status: "Completed",
     description:
-      "Python-SQLite system for student data management with Pandas analysis and Matplotlib dashboards.",
-    technologies: ["Python", "SQLite", "Pandas", "Matplotlib"],
+      "Desktop app for managing student records, built with Python, Tkinter and SQLite, with SQL queries for grade and course analysis.",
+    technologies: ["Python", "SQLite", "SQL", "Tkinter"],
     achievements: [
-      "Relational database schema for student records",
-      "Python CRUD interface for records, courses, grades",
-      "Performance tracking dashboards with Matplotlib",
+      "SQLite database for students, courses, grades and books",
+      "Tkinter GUI to create, update and delete records, enroll students and assign grades",
+      "18 SQL analysis queries, e.g. average grade per course, top students by GPA, gender ratio by major",
     ],
     links: {
       github: "https://github.com/shakib2412/student-info-system",
@@ -182,19 +183,22 @@ const otherProjects: ProjectData[] = [
     id: "soldier-of-fortune",
     title: "Soldier of Fortune: 2D Tactical Shooter",
     period: "Sep 2024 – Dec 2024",
-    category: "Game Dev, AI, Pygame",
+    category: "Game Dev, Pygame",
     status: "Completed",
     description:
-      "Tactical 2D shooter with AI-driven enemies, pathfinding, and multiple weapon systems.",
-    technologies: ["Python", "Pygame", "Game AI"],
+      "2D side-scrolling shooter in Pygame with three tile-based levels, enemy soldiers, grenades and pickups.",
+    technologies: ["Python", "Pygame"],
     achievements: [
-      "2D engine with physics, collision detection, sprites",
-      "AI enemies using pathfinding and state machines",
-      "Multiple weapon systems with unique characteristics",
+      "Three levels loaded from CSV tile maps, with parallax scrolling backgrounds",
+      "Enemy AI that patrols, idles and opens fire when the player enters its line of sight",
+      "Gravity, jumping and tile collision; gun with forward, up and diagonal aim; grenades with explosions",
     ],
     links: {
       github: "https://github.com/shakib2412/Soldier-of-Fortune-Game",
     },
+    image: "/images/projects/soldier-of-fortune-gameplay.png",
+    imageAlt: "Gameplay: the player jumps between two enemy soldiers while a grenade explodes",
+    imagePosition: "object-center",
     icon: Gamepad2,
     color: "from-orange-500 to-red-600",
     type: "Game Development",
@@ -206,12 +210,12 @@ const otherProjects: ProjectData[] = [
     category: "Computer Graphics, OpenGL, C++",
     status: "Completed",
     description:
-      "Interactive 3D puppet with hierarchical joint modeling, keyframe animation, and real-time controls.",
+      "Interactive 3D robot puppet in OpenGL with hierarchical joints, keyboard controls and a walking animation.",
     technologies: ["OpenGL", "C++", "GLUT", "3D Modeling"],
     achievements: [
-      "Hierarchical 3D model with parent-child joints",
-      "Keyframe interpolation and skeletal animation",
-      "Real-time manipulation of joints and playback",
+      "Hierarchical robot model (torso, shoulders, arms, legs) built with OpenGL matrix stacks",
+      "Keyboard control of each joint, plus a walking animation that can be switched on and off",
+      "OpenGL lighting and materials, with a solid and a wireframe view",
     ],
     links: {
       github: "https://github.com/shakib2412/Interactive-Hierarchical-Modeling---OpenGL-Puppet",
@@ -364,7 +368,7 @@ function ProjectCard({
               alt={project.imageAlt ?? project.title}
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+              className={`object-cover ${project.imagePosition ?? "object-top"} transition-transform duration-500 group-hover:scale-105`}
             />
           ) : (
             <Icon className="h-10 w-10 text-white/90" />
