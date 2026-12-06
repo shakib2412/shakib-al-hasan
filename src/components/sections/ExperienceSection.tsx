@@ -56,9 +56,7 @@ const experienceData: {
     bullets: [
       "Built and tested PyTorch models for time series forecasting and credit risk",
       "Cleaned datasets, ran benchmark experiments and wrote up results for two papers (IRDNet at IEEE ICKG 2025; credit scoring paper under review)",
-      "Advanced sentiment analysis using deep learning across diverse social media datasets",
-      "Independent data analysis and model evaluation for sentiment classification",
-      "Supported innovative AI solutions that advanced ongoing research projects",
+      "Trained and evaluated deep learning models for sentiment classification on social media datasets",
     ],
     tech: ["Python", "PyTorch", "NLP", "Deep Learning", "Linux", "Git"],
   },

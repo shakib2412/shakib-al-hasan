@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import {
   Mail,
   MapPin,
+  Phone,
   Send,
   Github,
   Linkedin,
@@ -22,6 +23,13 @@ const contactInfo = [
     value: "100shakibalhasan@gmail.com",
     href: "mailto:100shakibalhasan@gmail.com",
     color: "from-blue-500 to-blue-600",
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "+49 176 50806674",
+    href: "tel:+4917650806674",
+    color: "from-green-500 to-emerald-600",
   },
   {
     icon: Linkedin,
@@ -231,7 +239,7 @@ export default function ContactSection() {
                 Send me a message
               </h3>
 
-              <div className="flex-1 flex flex-col justify-center space-y-4">
+              <div className="flex-1 flex flex-col justify-start space-y-4">
                 {/* Email Display */}
                 <div className="bg-secondary/50 border border-border rounded-lg p-4 sm:p-6">
                   <p className="text-xs sm:text-sm text-muted-foreground mb-3">

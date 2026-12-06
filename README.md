@@ -16,7 +16,7 @@ Personal portfolio of Shakib Al Hasan, M.Sc. Data Science and Artificial Intelli
 | Skills | Languages, ML, big data, databases, analytics, tools |
 | Awards & Activities | Scholarships, activities, languages, certification |
 | Beyond the Code | Interests |
-| Contact | Email, LinkedIn, social links |
+| Contact | Email, phone, LinkedIn, social links |
 
 ## Tech stack
 

@@ -34,7 +34,7 @@ const scholarships = [
 const activities = [
   { title: "Deputy Student Representative, DSAI Examination Board and Q-Circle", org: "Universität Hamburg", period: "From Jan 2027", icon: Users },
   { title: "Excellent Performer — Culture Bridge New Year Gala", org: "Northwestern Polytechnical University", period: "Dec 2025", icon: Trophy },
-  { title: "Aspire Leaders Program", org: "Harvard / Aspire Institute", period: "Mar 2025", icon: GraduationCap },
+  { title: "Aspire Leaders Program", org: "Aspire Institute (founded by Harvard Business School faculty)", period: "Mar 2025", icon: GraduationCap },
   { title: "Captain, Sichuan University Cricket Team", org: "SCU Sports", period: "2023 – 2024", icon: Trophy },
   { title: "BCYSA Campus Ambassador", org: "Bangladesh-China Youth Student Association", period: "Jul 2023 – Aug 2024", icon: Users },
   { title: "English Club — Oral Department Officer", org: "Sichuan University", period: "Sep 2023 – Jun 2024", icon: Megaphone },
