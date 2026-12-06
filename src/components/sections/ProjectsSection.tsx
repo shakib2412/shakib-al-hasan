@@ -42,6 +42,8 @@ interface ProjectData {
   highlight?: string;
   highlightNote?: string;
   caseStudy?: CaseStudy;
+  image?: string; // card header screenshot (other projects)
+  imageAlt?: string;
 }
 
 // ── Case studies (top 3) ──
@@ -170,6 +172,8 @@ const otherProjects: ProjectData[] = [
     links: {
       github: "https://github.com/shakib2412/student-info-system",
     },
+    image: "/images/projects/student-info-system-gui.png",
+    imageAlt: "Student Information System window with the student form and a success message",
     icon: Code,
     color: "from-emerald-500 to-teal-600",
     type: "Academic Project",
@@ -212,6 +216,8 @@ const otherProjects: ProjectData[] = [
     links: {
       github: "https://github.com/shakib2412/Interactive-Hierarchical-Modeling---OpenGL-Puppet",
     },
+    image: "/images/projects/opengl-puppet-render.jpg",
+    imageAlt: "Rendered 3D robot puppet standing in a corridor, built with OpenGL",
     icon: Box,
     color: "from-cyan-500 to-blue-600",
     type: "Computer Graphics",
@@ -348,10 +354,22 @@ function ProjectCard({
       <div className="h-full rounded-2xl border border-border overflow-hidden bg-card hover:shadow-lg hover:border-primary/20 transition-all duration-300 hover:-translate-y-1 flex flex-col">
         {/* Header */}
         <div
-          className={`relative h-28 bg-gradient-to-br ${project.color} flex items-center justify-center`}
+          className={`relative h-40 ${
+            project.image ? "bg-gray-100 dark:bg-gray-800" : `bg-gradient-to-br ${project.color}`
+          } flex items-center justify-center overflow-hidden`}
         >
-          <Icon className="h-10 w-10 text-white/90" />
-          <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-black/20 rounded-full text-white text-[11px] font-semibold tracking-wide uppercase">
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={project.imageAlt ?? project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <Icon className="h-10 w-10 text-white/90" />
+          )}
+          <span className="absolute bottom-3 left-3 px-2.5 py-0.5 bg-black/50 backdrop-blur-sm rounded-full text-white text-[11px] font-semibold tracking-wide uppercase">
             {project.type}
           </span>
         </div>
