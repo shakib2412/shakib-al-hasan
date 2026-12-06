@@ -1,6 +1,7 @@
 "use client";
 
 import type React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Calendar,
@@ -23,6 +24,7 @@ const experienceData: {
   period: string;
   location: string;
   icon: React.ComponentType<{ className?: string }>;
+  logo?: string; // organisation logo; the icon is shown when there is none
   focus: string;
   bullets: string[];
   tech: string[];
@@ -35,6 +37,7 @@ const experienceData: {
     period: "Nov 2026 – present",
     location: "Hamburg, Germany",
     icon: Users,
+    logo: "/images/randstad-logo.svg",
     focus: "Team leadership, daily reporting, staff training",
     bullets: [
       "Lead shift teams in a high-volume fulfilment operation, allocating staff by order volume and performance",
@@ -52,6 +55,7 @@ const experienceData: {
     period: "Sep 2024 – Sep 2025",
     location: "Chengdu, China",
     icon: Brain,
+    logo: "/images/scu-logo.png",
     focus: "Time Series Forecasting, Credit Risk, Deep Learning, Sentiment Analysis",
     bullets: [
       "Built and tested PyTorch models for time series forecasting and credit risk",
@@ -112,9 +116,21 @@ export default function ExperienceSection() {
                 <div className="bg-card border border-border rounded-xl p-6 hover:shadow-md transition-shadow duration-300">
                   {/* Header */}
                   <div className="flex items-start gap-4 mb-4">
-                    <div className={`p-2.5 rounded-lg ${isResearch ? "bg-purple-100 dark:bg-purple-900/30" : "bg-blue-100 dark:bg-blue-900/30"}`}>
-                      <Icon className={`h-5 w-5 ${isResearch ? "text-purple-600 dark:text-purple-400" : "text-blue-600 dark:text-blue-400"}`} />
-                    </div>
+                    {exp.logo ? (
+                      <div className="relative w-12 h-12 flex-shrink-0 rounded-lg bg-white border border-border">
+                        <Image
+                          src={exp.logo}
+                          alt={`${exp.institution ?? exp.company.split(" | ")[0]} logo`}
+                          fill
+                          sizes="48px"
+                          className="object-contain p-1.5"
+                        />
+                      </div>
+                    ) : (
+                      <div className={`w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-lg ${isResearch ? "bg-purple-100 dark:bg-purple-900/30" : "bg-blue-100 dark:bg-blue-900/30"}`}>
+                        <Icon className={`h-5 w-5 ${isResearch ? "text-purple-600 dark:text-purple-400" : "text-blue-600 dark:text-blue-400"}`} />
+                      </div>
+                    )}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wide ${

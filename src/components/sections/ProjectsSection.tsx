@@ -80,9 +80,9 @@ const caseStudies: ProjectData[] = [
         "Cleaned and queried the data with PySpark and SQL on Hadoop, built Apache Zeppelin dashboards for each analysis area, then added a web app with personalised recommendations and review sentiment.",
       result:
         "Dashboards for business, rating, review, check-in and user analysis, plus a working recommendation and sentiment web app. Built during my data engineering internship.",
-      image: "/images/projects/yelp-zeppelin-dashboard.png",
-      imageAlt: "Apache Zeppelin bar chart of rating frequency per Yelp business",
-      imageCaption: "Zeppelin dashboard: rating frequency per business",
+      image: "/images/projects/yelp-zeppelin-dashboards.png",
+      imageAlt: "Two Apache Zeppelin bar charts: Yelp reviews per year from 2005 to 2022, and businesses per state for the top 10 states",
+      imageCaption: "Two of the Zeppelin dashboards: reviews per year and businesses per state",
     },
   },
   {
@@ -147,9 +147,9 @@ const caseStudies: ProjectData[] = [
         "Compared 10 models: 4 classic ML (e.g. logistic regression, SVM), 3 deep learning (CNN, LSTM, CNN-LSTM) and 3 transformer models, then fine-tuned BERT with Hugging Face and PyTorch.",
       result:
         "BERT came out best with a 97.63% F1-score and 98% recall. The thesis received the highest thesis score.",
-      image: "/images/projects/thesis-bert-pr-curve.png",
-      imageAlt: "Precision-recall curve of the fine-tuned BERT model",
-      imageCaption: "Precision-recall curve of the fine-tuned BERT model",
+      image: "/images/projects/thesis-model-f1-comparison.svg",
+      imageAlt: "Dot plot of F1-scores: BERT 97.63%, RoBERTa hybrids 94%, other models between 90% and 93%",
+      imageCaption: "F1-score of all 10 models, from the thesis results tables",
     },
   },
 ];
@@ -250,7 +250,13 @@ function CaseStudyCard({ project, index }: { project: ProjectData; index: number
       <div className={`flex flex-col lg:flex-row ${index % 2 === 1 ? "lg:flex-row-reverse" : ""}`}>
         {/* Image */}
         <figure className="lg:w-5/12 bg-white border-b lg:border-b-0 lg:border-x border-border flex flex-col">
-          <div className="relative w-full h-48 sm:h-60 lg:h-auto lg:min-h-[300px] flex-1">
+          <a
+            href={cs.image}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open full size"
+            className="relative block w-full h-56 sm:h-72 lg:h-auto lg:min-h-[300px] flex-1 cursor-zoom-in"
+          >
             <Image
               src={cs.image}
               alt={cs.imageAlt}
@@ -258,7 +264,7 @@ function CaseStudyCard({ project, index }: { project: ProjectData; index: number
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-contain p-4"
             />
-          </div>
+          </a>
           <figcaption className="px-4 pb-3 text-xs text-gray-500 text-center">
             {cs.imageCaption}
           </figcaption>
