@@ -192,7 +192,7 @@ export default function HeroSection() {
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white leading-tight">
                 Hi, I&apos;m{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
-                  SHAKIB AL HASAN
+                  Shakib Al Hasan
                 </span>{" "}
                 👋
               </h1>
