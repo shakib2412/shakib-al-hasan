@@ -77,8 +77,9 @@ const experienceData: {
       "Comprehensive data analysis on Yelp dataset using PySpark — business trends, customer behavior, sentiment",
       "Interactive visualizations in Apache Zeppelin for business performance monitoring",
       "Dynamic web application integrating personalized recommendations and sentiment analysis",
+      "Worked in a Scrum team with tasks tracked in Jira",
     ],
-    tech: ["Python", "PySpark", "Apache Zeppelin", "SQL", "Hadoop", "Git"],
+    tech: ["Python", "PySpark", "Apache Zeppelin", "SQL", "Hadoop", "Flask", "React", "Jira", "Git"],
   },
 ];
 

@@ -57,12 +57,12 @@ const caseStudies: ProjectData[] = [
     status: "Completed",
     description:
       "End-to-end big data pipeline analyzing Yelp data with personalized recommendations and interactive dashboards.",
-    technologies: ["PySpark", "Python", "SQL", "Hadoop", "Apache Zeppelin", "HTML/CSS", "Linux"],
+    technologies: ["PySpark", "Python", "SQL", "Hadoop", "Apache Zeppelin", "Flask", "React", "Linux"],
     achievements: [
       "End-to-end big data pipeline using PySpark",
       "Personalized recommendation engine",
       "Interactive dashboards in Apache Zeppelin",
-      "ML-based sentiment analysis and collaborative filtering",
+      "Review, business and friend recommendations with review sentiment",
     ],
     links: {
       github: "https://github.com/shakib2412/Yelp-Data-Visualization",
@@ -123,7 +123,7 @@ const caseStudies: ProjectData[] = [
     category: "NLP, Deep Learning, BERT, Mental Health",
     status: "Completed",
     description:
-      "BERT-based NLP system for detecting suicidal ideation on social media, trained on 232,000 Reddit posts; best of the 10 models compared.",
+      "BERT-based NLP system for detecting suicidal ideation on social media, trained on 232,074 Reddit comments; best of the 10 models compared.",
     technologies: ["Python", "PyTorch", "Hugging Face", "Scikit-learn", "Kaggle"],
     achievements: [
       "97.63% F1-score on suicidal ideation detection",
@@ -142,7 +142,7 @@ const caseStudies: ProjectData[] = [
     caseStudy: {
       problem:
         "Posts that show suicidal thoughts can be missed in large social media feeds. Can a model flag them reliably?",
-      data: "232,000 labelled Reddit posts, cleaned and balanced before training.",
+      data: "232,074 labelled Reddit comments, cleaned and balanced before training.",
       approach:
         "Compared 10 models: 4 classic ML (e.g. logistic regression, SVM), 3 deep learning (CNN, LSTM, CNN-LSTM) and 3 transformer models, then fine-tuned BERT with Hugging Face and PyTorch.",
       result:
